@@ -1,0 +1,881 @@
+/* ═══════════════════════════════════════════
+   ANIMATIONS.CSS — Todos os @keyframes
+═══════════════════════════════════════════ */
+
+/* ── Mascote flutuando ── */
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%       { transform: translateY(-10px) rotate(1deg); }
+}
+
+/* ── Entrada da bubble ── */
+@keyframes bubblePop {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* ── Entrada do título ── */
+@keyframes titleDrop {
+  from { transform: translateX(-50%) translateY(-60px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0);     opacity: 1; }
+}
+
+/* ── Botões do menu entrando da esquerda ── */
+@keyframes btnSlide {
+  from { transform: translateX(-80px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+/* ── Botão avançar subindo ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Fade simples ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Moedas flutuando ── */
+@keyframes coinFloat {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50%       { transform: translateY(-8px) rotate(5deg); }
+}
+
+/* ── Partículas subindo e sumindo ── */
+@keyframes particleRise {
+  0%   { transform: translateY(0) scale(1);  opacity: 0.7; }
+  100% { transform: translateY(-120px) scale(0); opacity: 0; }
+}
+
+/* ── Confetti caindo ── */
+@keyframes confettiFall {
+  0%   { transform: translateY(0) rotate(0deg);   opacity: 1; }
+  100% { transform: translateY(720px) rotate(540deg); opacity: 0; }
+}
+
+/* ── Pulsação de loading ── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── Pop de entrada para mascote ── */
+@keyframes popIn {
+  from { transform: scale(0) rotate(-10deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0);      opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════
+   BASE.CSS — Variáveis, reset e container
+═══════════════════════════════════════════ */
+
+:root {
+  --teal:          #2ABFA0;
+  --teal-dark:     #1A8870;
+  --teal-darker:   #0E6050;
+  --yellow:        #F5C842;
+  --yellow-dark:   #C89010;
+  --orange:        #E06010;
+  --orange-light:  #FF8C30;
+  --navy:          #1a3f80;
+  --navy-dark:     #0a1a60;
+  --cream:         #FFF8E1;
+  --floor:         #C4915A;
+  --wall:          #E8C87A;
+  --brown:         #8B5E3C;
+  --brown-dark:    #6a4428;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Fredoka One', cursive;
+  background: #1a0a2e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Container principal do jogo ── */
+#game {
+  position: relative;
+  width: 420px;
+  height: 700px;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+
+/* ═══════════════════════════════════════════
+   COMPONENTS.CSS — Componentes reutilizáveis
+═══════════════════════════════════════════ */
+
+/* ── Chalkboard (quadro negro) ── */
+.chalkboard {
+  position: absolute;
+  background: #2d6b52;
+  border: 8px solid #7a4a20;
+  border-radius: 6px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3), 4px 4px 0 #5a3410;
+}
+.chalkboard::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Linhas de giz no quadro */
+.chalk-line {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+}
+.chalk-bar {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+.chalk-green {
+  background: rgba(144, 238, 144, 0.4) !important;
+}
+
+/* ── Estante de livros ── */
+.shelf {
+  position: absolute;
+  background: var(--brown);
+}
+.book {
+  position: absolute;
+  width: 13px;
+  border-radius: 2px 0 0 2px;
+}
+
+/* ── Relógio ── */
+.clock {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--yellow) 60%, var(--yellow-dark) 100%);
+  border: 5px solid var(--teal-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Janela ── */
+.window {
+  position: absolute;
+  background: linear-gradient(135deg, #ffe090 0%, #ffd060 50%, #ffe090 100%);
+  border: 6px solid #a06820;
+  border-radius: 8px;
+  box-shadow: inset 0 0 20px rgba(255, 200, 0, 0.3);
+}
+.window::before,
+.window::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.15);
+}
+.window::before { top: 0; left: 50%; right: 0; bottom: 0; }
+.window::after  { top: 50%; left: 0; right: 0; bottom: 0; }
+
+/* Nuvens dentro da janela */
+.window-fundo::before {
+  content: '';
+  position: absolute;
+  top: 20px; left: 20px;
+  width: 60px; height: 30px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50px;
+  z-index: 1;
+}
+
+/* ── Speech Bubble ── */
+.bubble {
+  position: absolute;
+  background: var(--cream);
+  border: 4px solid var(--teal-dark);
+  border-radius: 24px;
+  padding: 20px 22px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 17px;
+  line-height: 1.45;
+  color: #1a1a1a;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  animation: bubblePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Seta da bubble apontando para baixo-esquerda */
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -22px; left: 40px;
+  width: 0; height: 0;
+  border-left: 14px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 22px solid var(--cream);
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.2));
+}
+.bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -28px; left: 38px;
+  width: 0; height: 0;
+  border-left: 16px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 26px solid var(--teal-dark);
+  z-index: -1;
+}
+
+/* Seta extra posicionada manualmente (bubble-baixo) */
+.bubble-seta-baixo {
+  position: absolute;
+  bottom: 245px; left: 50px;
+  width: 0; height: 0;
+  border-left: 12px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 20px solid var(--cream);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.15));
+}
+
+.bubble .destaque {
+  color: var(--navy);
+}
+
+/* ── Choice Bubble (opções clicáveis) ── */
+.choice-bubble {
+  background: var(--cream);
+  border: 3px solid var(--teal-dark);
+  border-radius: 18px;
+  padding: 16px 24px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: bubblePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  text-align: center;
+}
+.choice-bubble:hover {
+  background: #fffde0;
+  transform: scale(1.04);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.choice-bubble:active {
+  transform: scale(0.97);
+}
+.choice-bubble.selected {
+  background: var(--yellow);
+  border-color: var(--yellow-dark);
+  transform: scale(1.05);
+}
+.choice-badge {
+  cursor: default !important;
+}
+
+/* ── Input de texto ── */
+.input-label {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--cream);
+  margin-bottom: 8px;
+  text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.4);
+}
+.input-bubble {
+  background: var(--cream);
+  border: 3px solid var(--teal-dark);
+  border-radius: 18px;
+  padding: 14px 20px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  color: #1a1a1a;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.input-bubble:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(224, 96, 16, 0.2);
+}
+.input-wrap {
+  animation: bubblePop 0.5s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ── Preview de nome ── */
+.preview-nome {
+  position: absolute;
+  top: 210px; left: 16px; right: 16px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.preview-label {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 14px;
+  color: rgba(255, 248, 225, 0.7);
+  margin-bottom: 4px;
+}
+.preview-text {
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px;
+  color: var(--yellow);
+  text-shadow: 2px 2px 0 var(--yellow-dark);
+}
+
+/* ── Botão Avançar ── */
+.btn-next {
+  position: absolute;
+  bottom: 360px; right: 24px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 20px;
+  color: #fff;
+  background: linear-gradient(180deg, var(--orange-light), var(--orange));
+  border: 3px solid #a03a00;
+  box-shadow: 0 5px 0 #a03a00, 0 8px 16px rgba(0, 0, 0, 0.3);
+  border-radius: 50px;
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: transform 0.1s;
+  animation: fadeUp 0.5s 0.3s both;
+}
+.btn-next:hover {
+  background: linear-gradient(180deg, #ffaa50, #f07020);
+}
+.btn-next:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #a03a00;
+}
+.btn-comecar {
+  background: linear-gradient(180deg, #20c4a0, #12a080);
+  border-color: #086050;
+  box-shadow: 0 5px 0 #086050, 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+.btn-comecar:hover {
+  background: linear-gradient(180deg, #30d4b0, #20b090);
+}
+
+/* ── Barra de progresso ── */
+.progress-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--yellow));
+  border-radius: 0 3px 3px 0;
+  transition: width 0.6s ease;
+}
+
+/* ── Resumo final da empresa ── */
+.resumo-empresa {
+  position: absolute;
+  top: 250px; left: 16px; right: 16px;
+  background: rgba(26, 63, 128, 0.15);
+  border: 3px solid rgba(26, 63, 128, 0.3);
+  border-radius: 20px;
+  padding: 18px;
+  animation: bubblePop 0.5s 0.3s both;
+}
+.resumo-titulo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 22px;
+  color: var(--yellow);
+  text-shadow: 2px 2px 0 var(--yellow-dark);
+  text-align: center;
+  margin-bottom: 12px;
+}
+.resumo-itens {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  color: var(--cream);
+  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.resumo-valor {
+  color: var(--yellow);
+}
+
+/* ── Capital options ── */
+.capital-options {
+  position: absolute;
+  top: 200px; left: 16px; right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Partículas ── */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particleRise linear infinite;
+  opacity: 0;
+}
+
+/* ── Moedas (menu) ── */
+.coin {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe566, #f0a500);
+  border: 3px solid #c87800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka One', cursive;
+  color: #c87800;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  animation: coinFloat 2.5s ease-in-out infinite;
+}
+
+/* ── Social icons ── */
+.socials {
+  position: absolute;
+  bottom: 140px; right: 20px;
+  display: flex;
+  gap: 10px;
+  animation: fadeIn 1s 0.9s both;
+}
+.soc {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s;
+}
+.soc:hover { transform: scale(1.15) rotate(-5deg); }
+.soc-wa { background: #25D366; }
+.soc-ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.soc-fb { background: #1877F2; }
+
+/* ── Overlay de brilho ── */
+.shine-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════
+   TELAS.CSS — Estilos específicos de cada tela
+═══════════════════════════════════════════ */
+
+/* ── Sistema de navegação entre telas ── */
+.tela {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(60px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.34, 1.1, 0.64, 1);
+}
+.tela.ativa {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(0);
+}
+.tela.saindo {
+  opacity: 0;
+  transform: translateX(-60px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ══════════════════════
+   BACKGROUNDS
+══════════════════════ */
+
+/* Menu */
+.bg-menu {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    180deg,
+    #a8d8c8 0%,
+    #7ec8b0 35%,
+    #c4a068 35%,
+    #b8925a 100%
+  );
+}
+.bg-menu::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 55px;
+  background: #8bbfaf;
+}
+
+/* Sala de aula clara */
+.bg-sala {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    180deg,
+    #7ecfc0 0%,
+    #a8d4c0 8%,
+    var(--wall) 8%,
+    var(--wall) 65%,
+    var(--floor) 65%,
+    #a07040 100%
+  );
+}
+.bg-sala::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 56px;
+  background: #6abeae;
+}
+
+/* Sala de aula escura (janela) */
+.bg-sala-escura {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    180deg,
+    #5a9e94 0%,
+    #7ab4a8 8%,
+    #c4a060 8%,
+    #b89050 65%,
+    #9a6830 65%,
+    #7a5020 100%
+  );
+  filter: brightness(0.85);
+}
+
+/* ══════════════════════
+   TELA MENU
+══════════════════════ */
+
+/* Título principal */
+.title-wrap {
+  position: absolute;
+  top: 60px; left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+  animation: titleDrop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.title-top {
+  font-size: 52px;
+  color: var(--yellow);
+  -webkit-text-stroke: 4px var(--navy);
+  text-shadow: 4px 4px 0 var(--navy), 6px 6px 12px rgba(0, 0, 0, 0.4);
+  line-height: 1;
+}
+.title-box {
+  background: linear-gradient(180deg, #1e4fa0, #102880);
+  border-radius: 18px;
+  padding: 6px 28px 10px;
+  margin-top: 4px;
+  border: 3px solid var(--navy-dark);
+  box-shadow: 0 6px 0 var(--navy-dark), 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+.title-play {
+  font-size: 58px;
+  color: #fff;
+  -webkit-text-stroke: 2px var(--navy-dark);
+  letter-spacing: 4px;
+}
+
+/* Botões do menu */
+.menu-buttons {
+  position: absolute;
+  bottom: 210px; left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.menu-btn {
+  font-family: 'Fredoka One', cursive;
+  font-size: 24px;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 36px;
+  cursor: pointer;
+  position: relative;
+  text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.3);
+  transition: transform 0.1s, filter 0.1s;
+  min-width: 160px;
+  text-align: center;
+  animation: btnSlide 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.menu-btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 50px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, transparent 50%);
+}
+.menu-btn:active { transform: translateY(4px) scale(0.97); }
+.menu-btn:nth-child(1) { animation-delay: 0.3s; }
+.menu-btn:nth-child(2) { animation-delay: 0.5s; }
+.menu-btn:nth-child(3) { animation-delay: 0.7s; }
+
+.btn-orange-3d {
+  background: linear-gradient(180deg, var(--orange-light), var(--orange));
+  box-shadow: 0 6px 0 #a03a00, 0 8px 16px rgba(0, 0, 0, 0.4);
+  border: 3px solid #a03a00;
+}
+.btn-orange-3d:hover { background: linear-gradient(180deg, #ffaa50, #f07020); }
+
+.btn-teal-3d {
+  background: linear-gradient(180deg, #20c4a0, #12a080);
+  box-shadow: 0 6px 0 #086050, 0 8px 16px rgba(0, 0, 0, 0.4);
+  border: 3px solid #086050;
+}
+.btn-teal-3d:hover { background: linear-gradient(180deg, #30d4b0, #20b090); }
+
+.btn-red-3d {
+  background: linear-gradient(180deg, #ff6040, #d83010);
+  box-shadow: 0 6px 0 #901000, 0 8px 16px rgba(0, 0, 0, 0.4);
+  border: 3px solid #901000;
+}
+.btn-red-3d:hover { background: linear-gradient(180deg, #ff8060, #e84020); }
+
+/* Moedas */
+.coin-1 { bottom: 92px;  right: 58px; width: 46px; height: 46px; font-size: 16px; animation-delay: 0s;   }
+.coin-2 { bottom: 62px;  right: 28px; width: 38px; height: 38px; font-size: 13px; animation-delay: 0.4s; }
+.coin-3 { bottom: 108px; right: 16px; width: 34px; height: 34px; font-size: 11px; animation-delay: 0.8s; }
+
+/* ══════════════════════
+   ESTANTES (posições)
+══════════════════════ */
+.shelf-menu {
+  left: -5px; top: 80px;
+  width: 100px; height: 200px;
+  border-right: 6px solid var(--brown-dark);
+  border-radius: 0 4px 4px 0;
+}
+.shelf-esquerda {
+  left: 0; top: 56px;
+  width: 90px; height: 220px;
+}
+.shelf-esquerda-alta {
+  left: 0; top: 56px;
+  width: 85px; height: 300px;
+  background: #6a4428;
+  border-right: 5px solid #4a2a10;
+  border-radius: 0 4px 4px 0;
+}
+
+/* ══════════════════════
+   QUADROS (posições)
+══════════════════════ */
+.chalkboard-menu {
+  top: 100px; right: -10px;
+  width: 210px; height: 165px;
+}
+.chalkboard-fundo-direita {
+  top: 55px; right: 10px;
+  width: 230px; height: 180px;
+}
+.chalkboard-intro3 {
+  top: 56px; right: 10px;
+  width: 200px; height: 170px;
+}
+
+/* ══════════════════════
+   RELÓGIOS (posições)
+══════════════════════ */
+.clock-topo-direita {
+  top: 70px; right: 24px;
+  width: 65px; height: 65px;
+}
+.clock-topo-esquerda {
+  top: 70px; right: 218px;
+  width: 58px; height: 58px;
+}
+
+/* ══════════════════════
+   JANELAS (posições)
+══════════════════════ */
+.window-fundo {
+  top: 56px; right: 10px;
+  width: 200px; height: 200px;
+}
+
+/* ══════════════════════
+   POSIÇÕES DE BUBBLES
+══════════════════════ */
+.bubble-topo {
+  top: 52px; left: 16px; right: 16px;
+}
+.bubble-baixo {
+  bottom: 260px; left: 16px; right: 14px;
+  font-size: 15.5px;
+}
+
+/* ══════════════════════
+   CHOICES WRAP
+══════════════════════ */
+.choices-wrap {
+  position: absolute;
+  top: 60px; left: 16px; right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ══════════════════════
+   DECORAÇÕES ESPECIAIS
+══════════════════════ */
+
+/* Luminária (intro 2) */
+.luminaria-teto {
+  position: absolute;
+  top: 56px; left: 50%;
+  transform: translateX(-50%);
+}
+.luminaria-teto::before {
+  content: '';
+  display: block;
+  width: 90px; height: 20px;
+  background: linear-gradient(180deg, #aaa, #888);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.luminaria-teto::after {
+  content: '';
+  display: block;
+  width: 100px; height: 28px;
+  background: linear-gradient(180deg, var(--yellow), #ffe090);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 4px 20px rgba(245, 200, 66, 0.6);
+  margin-top: 0;
+  margin-left: -5px;
+}
+
+/* Mesa com caneca (intro 3) */
+.mesa-caneca {
+  position: absolute;
+  left: 14px; bottom: 270px;
+  width: 95px; height: 14px;
+  background: #a06828;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 4px 0 #7a4a10;
+}
+.caneca {
+  position: absolute;
+  left: 24px; bottom: 14px;
+  width: 28px; height: 28px;
+  background: var(--teal);
+  border-radius: 4px 4px 12px 12px;
+  border: 3px solid var(--teal-dark);
+}
+.caneca::after {
+  content: '';
+  position: absolute;
+  right: -10px; top: 5px;
+  width: 10px; height: 12px;
+  border: 3px solid var(--teal-dark);
+  border-radius: 0 8px 8px 0;
+  background: transparent;
+}
+
+/* Planta (telas escuras) */
+.planta {
+  position: absolute;
+}
+.planta-direita {
+  right: 16px; bottom: 220px;
+}
+.planta-direita::before {
+  content: '';
+  display: block;
+  width: 14px; height: 40px;
+  background: #7a5020;
+  border-radius: 2px;
+  margin: 0 auto;
+}
+.planta-direita::after {
+  content: '';
+  display: block;
+  width: 60px; height: 60px;
+  background: #2ecc71;
+  border-radius: 50% 50% 40% 40%;
+  position: relative;
+  top: -10px; left: -23px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Monitor de escritório (tela perfeito) */
+.monitor-escritorio {
+  position: absolute;
+  left: 16px; bottom: 270px;
+  width: 70px; height: 54px;
+  background: #2a3a4a;
+  border-radius: 6px;
+  border: 3px solid #1a2a3a;
+}
+.monitor-escritorio::before {
+  content: '📊';
+  position: absolute;
+  inset: 4px;
+  background: var(--teal-dark);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+}
+.monitor-escritorio::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; left: 50%;
+  transform: translateX(-50%);
+  width: 12px; height: 20px;
+  background: #2a3a4a;
+}
+
+/* ══════════════════════
+   MASCOTES (posições)
+══════════════════════ */
+.mascot {
+  position: absolute;
+  filter: drop-shadow(4px 8px 10px rgba(0, 0, 0, 0.35));
+}
+.mascot svg { display: block; }
+
+.mascot-menu {
+  right: 20px; bottom: 215px;
+  width: 175px;
+}
+.mascot-grande {
+  right: 10px; bottom: 80px;
+  width: 200px;
+}
+.mascot-pequeno {
+  right: -10px; bottom: 55px;
+  width: 160px;
+}
+.mascot-canto-direita {
+  opacity: 0;
+  animation: fadeIn 0.5s 0.5s both forwards;
+}
